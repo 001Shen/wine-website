@@ -1,0 +1,489 @@
+/* Learn Page Styles */
+.learn-page {
+  min-height: 100vh;
+  background-color: #F8F4E3;
+}
+
+/* Hero Section */
+.learn-hero {
+  background: linear-gradient(135deg, #722F37 0%, #5A1A1F 100%);
+  color: #FFFFFF;
+  padding: 4rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.learn-hero-content h1 {
+  font-size: 3rem;
+  margin-bottom: 2rem;
+  font-weight: 300;
+  margin-left: 0;
+  text-align: center;
+  background: linear-gradient(135deg, #722F37 0%, #C8A97E 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.learn-hero-content {
+  font-size: 1.3rem;
+  opacity: 0.92;
+  max-width: 650px;
+  margin: 0 auto 2.5rem auto;
+  text-align: center;
+}
+
+/* Content Sections */
+.learn-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+}
+
+.content-section {
+  margin-bottom: 6rem;
+  padding: 3rem 0;
+  border-bottom: 1px solid #D4C4B5;
+  animation: fadeIn 0.5s ease;
+}
+
+.content-section:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.content-section h2 {
+  text-align: center;
+  font-size: 2.5rem;
+  color: #5A1A1F;
+  margin-bottom: 1rem;
+  font-weight: 300;
+}
+
+.section-intro {
+  text-align: center;
+  font-size: 1.1rem;
+  color: #2C1810;
+  opacity: 0.8;
+  max-width: 600px;
+  margin: 0 auto 3rem;
+  line-height: 1.6;
+}
+
+/* What is Wine Section */
+.what-is-wine-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  margin-bottom: 3rem;
+}
+
+.wine-definition h3,
+.wine-science h3 {
+  color: #722F37;
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+}
+
+.wine-definition p,
+.wine-science p {
+  line-height: 1.7;
+  color: #2C1810;
+  margin-bottom: 1.5rem;
+}
+
+.wine-facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.fact-card {
+  background: #FFFFFF;
+  padding: 1.5rem;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(114, 47, 55, 0.1);
+  transition: transform 0.3s ease;
+  border: 1px solid #D4C4B5;
+}
+
+.fact-card:hover {
+  transform: translateY(-5px);
+}
+
+.fact-icon {
+  font-size: 2rem;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.fact-card h4 {
+  color: #5A1A1F;
+  margin-bottom: 0.5rem;
+}
+
+.fact-card p {
+  font-size: 0.9rem;
+  color: #2C1810;
+  opacity: 0.8;
+  margin: 0;
+}
+
+.science-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.science-list li {
+  padding: 0.8rem 0;
+  border-bottom: 1px solid #D4C4B5;
+  color: #2C1810;
+}
+
+.science-list li:before {
+  content: '🍷';
+  margin-right: 0.8rem;
+  color: #C8A97E;
+}
+
+.science-list li:last-child {
+  border-bottom: none;
+}
+
+/* Winemaking Process */
+/* Winemaking Process - Simple Balanced Layout */
+.process-timeline {
+  align-items: stretch;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.process-step {
+  background: #FFFFFF;
+  padding: 2rem;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+  border-top: 4px solid #C8A97E;
+  border: 1px solid #D4C4B5;
+  flex: 0 0 300px;
+  max-width: 300px;
+  min-width: 300px;
+  height: 250px;
+}
+
+/* For the last step in 3-2 layout, make it span appropriately */
+.process-step:nth-child(4) {
+  flex: 1 1 300px;
+  max-width: 300px;
+}
+
+.process-step:last-child {
+  flex: 1 1 300px;
+  max-width: 300px;
+}
+
+.process-step:hover {
+  transform: translateY(-5px);
+}
+
+.step-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.step-icon {
+  font-size: 2rem;
+}
+
+.step-number {
+  background: #722F37;
+  color: #FFFFFF;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+.process-step h3 {
+  color: #5A1A1F;
+  margin-bottom: 1rem;
+  font-size: 1.3rem;
+}
+
+.process-step p {
+  color: #2C1810;
+  line-height: 1.6;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .process-step {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+}
+
+/* Wine Types Grid */
+.wine-types-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 2rem;
+}
+
+.wine-type-card {
+  background: #FFFFFF;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+  border: 1px solid #D4C4B5;
+}
+
+.wine-type-card:hover {
+  transform: translateY(-5px);
+}
+
+.type-color-bar {
+  height: 8px;
+  width: 100%;
+}
+
+.wine-type-card h3 {
+  padding: 1.5rem 1.5rem 0.5rem;
+  color: #5A1A1F;
+  font-size: 1.3rem;
+  margin: 0;
+}
+
+.wine-type-card > p {
+  padding: 0 1.5rem 1rem;
+  color: #2C1810;
+  opacity: 0.8;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.type-details {
+  padding: 1rem 1.5rem 1.5rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.type-details h4 {
+  color: #722F37;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.type-details ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.type-details li {
+  padding: 0.2rem 0;
+  font-size: 0.9rem;
+  color: #2C1810;
+}
+
+.type-details li:before {
+  content: '•';
+  color: #C8A97E;
+  margin-right: 0.5rem;
+}
+
+/* History Timeline */
+.history-timeline {
+  max-width: 800px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.history-item {
+  display: flex;
+  margin-bottom: 3rem;
+  position: relative;
+}
+
+.history-marker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-right: 2rem;
+  position: relative;
+}
+
+.marker-dot {
+  width: 20px;
+  height: 20px;
+  background: #722F37;
+  border: 4px solid #FFFFFF;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px #C8A97E;
+  z-index: 2;
+  position: relative;
+}
+
+.marker-line {
+  width: 2px;
+  height: calc(100% + 3rem);
+  background: linear-gradient(to bottom, #722F37, #C8A97E);
+  position: absolute;
+  top: 20px;
+}
+
+.history-item:last-child .marker-line {
+  display: none;
+}
+
+.history-content {
+  flex: 1;
+  background: #FFFFFF;
+  padding: 2rem;
+  border-radius: 15px;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+  border-left: 4px solid #C8A97E;
+  border: 1px solid #D4C4B5;
+}
+
+.history-content h3 {
+  color: #722F37;
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+  margin-top: 0;
+}
+
+.history-content h4 {
+  color: #5A1A1F;
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+  margin-top: 0;
+}
+
+.history-content p {
+  color: #2C1810;
+  line-height: 1.6;
+  margin: 0;
+  opacity: 0.8;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .learn-hero {
+    padding: 3rem 1rem;
+  }
+  
+  .hero-content h1 {
+    font-size: 2.5rem;
+  }
+  
+  .learn-content {
+    padding: 2rem 1rem;
+  }
+  
+  .content-section {
+    margin-bottom: 4rem;
+    padding: 2rem 0;
+  }
+  
+  .content-section h2 {
+    font-size: 2rem;
+  }
+  
+  .what-is-wine-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .wine-facts {
+    grid-template-columns: 1fr;
+  }
+  
+  .process-timeline {
+    grid-template-columns: 1fr;
+  }
+  
+  .wine-types-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .type-details {
+    grid-template-columns: 1fr;
+  }
+  
+  .history-item {
+    flex-direction: column;
+  }
+  
+  .history-marker {
+    margin-right: 0;
+    margin-bottom: 1rem;
+    flex-direction: row;
+    align-items: center;
+  }
+  
+  .marker-line {
+    width: calc(100% - 40px);
+    height: 2px;
+    top: 50%;
+    left: 20px;
+    transform: translateY(-50%);
+  }
+  
+  .history-content {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-content h1 {
+    font-size: 2rem;
+  }
+  
+  .hero-content p {
+    font-size: 1rem;
+  }
+  
+  .content-section h2 {
+    font-size: 1.8rem;
+  }
+  
+  .fact-card {
+    padding: 1rem;
+  }
+  
+  .process-step {
+    padding: 1.5rem;
+  }
+  
+  .history-content {
+    padding: 1.5rem;
+  }
+}
