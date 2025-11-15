@@ -1,16 +1,59 @@
-import React from 'react';
+// src/components/wine/WineCard.js - UPDATED
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import '../../styles/WineCard.css'; // ✅ also fixed import path (you’re inside /wine)
+import '../../styles/WineCard.css';
 
 const WineCard = ({ wine }) => {
+  const [imageError, setImageError] = useState(false);
+  const [imageLoading, setImageLoading] = useState(true);
+
+  const handleImageError = () => {
+    console.log(`Image failed to load: ${wine.image}`);
+    setImageError(true);
+    setImageLoading(false);
+  };
+
+  const handleImageLoad = () => {
+    setImageLoading(false);
+  };
+
+  // Fallback placeholder based on wine type
+  const getWineEmoji = (type) => {
+    const emojiMap = {
+      'Red': '🍷',
+      'White': '🥂', 
+      'Sparkling': '🍾',
+      'Rosé': '🌸',
+      'Dessert': '🍰',
+      'Port': '⚫',
+      'default': '🍇'
+    };
+    return emojiMap[type] || emojiMap.default;
+  };
+
   return (
     <div className="wine-card">
       <div className="wine-image">
-        {wine.image ? (
-          <img src={wine.image} alt={`${wine.winery} ${wine.wine}`} className="wine-img" />
+        {!imageError && wine.image ? (
+          <>
+            {imageLoading && (
+              <div className="image-loading">
+                <span>Loading...</span>
+              </div>
+            )}
+            <img 
+              src={wine.image} 
+              alt={`${wine.winery} ${wine.wine}`} 
+              className="wine-img"
+              onError={handleImageError}
+              onLoad={handleImageLoad}
+              style={{ display: imageLoading ? 'none' : 'block' }}
+            />
+          </>
         ) : (
           <div className="image-placeholder">
-            <span className="wine-emoji">🍷</span>
+            <span className="wine-emoji">{getWineEmoji(wine.type)}</span>
+            <p className="placeholder-text">No Image Available</p>
           </div>
         )}
       </div>

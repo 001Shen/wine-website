@@ -1,9 +1,10 @@
 import React from 'react';
 import '../styles/About.css';
+import '../styles/PageTransition.css';
 
 const About = () => {
   return (
-    <div className="about-page">
+  <div className="about-page page-transition">
       <div className="about-hero">
         <div className="about-purpose">
           <h1 className="about-purpose-title">Purpose</h1>

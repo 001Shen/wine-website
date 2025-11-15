@@ -1,4 +1,3 @@
-// src/pages/Learn.js
 import React from 'react';
 import '../styles/Learn.css';
 

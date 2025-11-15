@@ -1,13 +1,8 @@
-// src/services/wineAPI.js
-
 const API_BASE_URL = 'https://api.sampleapis.com/wines';
-const WINES_PER_TYPE = 15; // Limit to 15 wines per type
+const WINES_PER_TYPE = 15;
 
-// Get all wines by making multiple API calls with limit
 export const getAllWines = async () => {
   try {
-    console.log('Fetching wines from SampleAPIs (limited to 15 per type)...');
-    
     // Define all endpoints
     const endpoints = [
       'reds',
@@ -34,14 +29,12 @@ export const getAllWines = async () => {
         })
         .catch(error => {
           console.warn(`Error fetching ${endpoint}:`, error);
-          return []; // Return empty array if one endpoint fails
+          return []; 
         })
     );
 
-    // Wait for all requests to complete
     const results = await Promise.all(promises);
     
-    // Check if we got any valid data
     const validResults = results.filter(result => Array.isArray(result));
     
     if (validResults.length === 0) {
@@ -50,14 +43,19 @@ export const getAllWines = async () => {
     
     // Flatten all arrays and add type property to each wine
     const allWines = validResults.flatMap((wines, index) => {
-      if (!Array.isArray(wines)) return [];
+      if (!Array.isArray(wines) || wines.length === 0) {
+        return [];
+      }
+      
+      const endpoint = endpoints[index];
+      const wineType = getTypeFromEndpoint(endpoint);
+      
       return wines.map(wine => ({
         ...wine,
-        type: getTypeFromEndpoint(endpoints[index])
+        type: wineType
       }));
     });
 
-    console.log(`Successfully loaded ${allWines.length} wines from API (${WINES_PER_TYPE} per type)`);
     return allWines;
 
   } catch (error) {
@@ -70,6 +68,7 @@ export const getAllWines = async () => {
 export const getWinesByType = async (type) => {
   try {
     const endpoint = getEndpointFromType(type);
+    
     const response = await fetch(`${API_BASE_URL}/${endpoint}`);
     
     if (!response.ok) {
@@ -79,6 +78,7 @@ export const getWinesByType = async (type) => {
     const wines = await response.json();
     // Add type property to each wine and limit to 15
     const limitedWines = Array.isArray(wines) ? wines.slice(0, WINES_PER_TYPE) : [];
+    
     return limitedWines.map(wine => ({ ...wine, type }));
   } catch (error) {
     console.error(`Error fetching ${type} wines:`, error);
@@ -89,7 +89,6 @@ export const getWinesByType = async (type) => {
 // Get a specific wine by ID
 export const getWineById = async (type, id) => {
   try {
-    console.log(`Fetching wine with type: ${type} and ID: ${id}`);
     const winesOfType = await getWinesByType(type);
     const wine = winesOfType.find(w => w.id === parseInt(id));
     if (!wine) {
@@ -112,6 +111,7 @@ const getTypeFromEndpoint = (endpoint) => {
     'dessert': 'Dessert',
     'port': 'Port'
   };
+  
   return typeMap[endpoint] || endpoint;
 };
 
@@ -125,5 +125,6 @@ const getEndpointFromType = (type) => {
     'Dessert': 'dessert',
     'Port': 'port'
   };
+  
   return endpointMap[type] || type.toLowerCase();
 };

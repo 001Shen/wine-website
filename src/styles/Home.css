@@ -1,4 +1,3 @@
-/* src/styles/Home.css - Replace the entire file with: */
 .home {
   min-height: 100vh;
   background: #F8F4E3;
@@ -29,13 +28,6 @@
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   line-height: 1.2;
-}
-
-.hero-content p {
-  font-size: 1.2rem;
-  margin-bottom: 2rem;
-  opacity: 0.8;
-  line-height: 1.6;
 }
 
 .cta-button {
@@ -75,8 +67,6 @@
   0%, 100% { transform: translateY(0px); }
   50% { transform: translateY(-20px); }
 }
-
-/* Curated Selections styles removed as requested */
 
 @media (max-width: 768px) {
   .hero {

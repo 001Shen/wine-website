@@ -19,17 +19,15 @@ body {
 
 .main-content {
   flex: 1;
-  padding-top: 80px; /* Account for fixed header */
+  padding-top: 80px; 
 }
 
-/* Typography */
 h1, h2, h3, h4, h5, h6 {
   font-family: 'Playfair Display', serif;
   font-weight: 600;
   color: #2C2C2C;
 }
 
-/* Common button styles */
 .cta-button {
   background: linear-gradient(135deg, #8B0000, #A52A2A);
   color: white;
